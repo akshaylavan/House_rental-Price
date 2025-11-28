@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient-start: #0f2027;
+            --bg-gradient-end: #203a43;
+            --bg-highlight: #2c5364;
+            --primary: #f8b500;
+            --primary-dark: #f08700;
+            --accent: #4dd0e1;
+            --text-main: #f6f6f6;
+            --text-muted: #b8c2cc;
+            --glass: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.2);
+            --shadow: rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Space Grotesk', sans-serif;
+            background: radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 45%),
+                        linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .shell {
+            width: 100%;
+            max-width: 1100px;
+            background: rgba(15, 20, 35, 0.65);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 35px 60px var(--shadow);
+            overflow: hidden;
+        }
+
+        header {
+            padding: 40px 50px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .brand-logo {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, var(--primary), var(--primary-dark));
+            display: grid;
+            place-items: center;
+            font-size: 28px;
+            color: #1e1e2f;
+            box-shadow: 0 18px 30px rgba(248, 181, 0, 0.35);
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 1.9rem;
+            letter-spacing: 0.05em;
+        }
+
+        .brand span {
+            display: block;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .hero-copy {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .hero-copy p {
+            margin: 10px 0 0;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .pulse {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            position: relative;
+        }
+
+        .pulse::after {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px solid rgba(248, 181, 0, 0.6);
+            animation: ripple 2.5s infinite;
+        }
+
+        @keyframes ripple {
+            from { transform: scale(0.6); opacity: 1; }
+            to { transform: scale(1.4); opacity: 0; }
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px 50px 50px;
+        }
+
+        .panel {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            backdrop-filter: blur(24px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .panel h2 {
+            margin: 0 0 18px;
+            font-size: 1.35rem;
+        }
+
+        .panel p.desc {
+            margin: 0 0 22px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        input[type="number"],
+        input[type="text"] {
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: border 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(77, 208, 225, 0.25);
+        }
+
+        button {
+            margin-top: 24px;
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #1b1b26;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 15px 25px rgba(248, 181, 0, 0.35);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button.loading {
+            opacity: 0.85;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 3px solid rgba(27, 27, 38, 0.25);
+            border-top-color: #1b1b26;
+            animation: spin 0.9s linear infinite;
+            display: none;
+        }
+
+        button.loading .spinner {
+            display: inline-block;
+        }
+
+        button.loading span {
+            opacity: 0.6;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(248, 181, 0, 0.35);
+            background: rgba(248, 181, 0, 0.08);
+            font-size: 1.2rem;
+            color: var(--primary);
+            min-height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: transform 0.35s ease, opacity 0.35s ease;
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        #result.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #result.error {
+            border-color: rgba(255, 99, 132, 0.45);
+            background: rgba(255, 99, 132, 0.08);
+            color: #ff7699;
+        }
+
+        .insight {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            margin-top: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .insight strong {
+            color: var(--accent);
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .metric-card {
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(0, 0, 0, 0.15);
+        }
+
+        .metric-card span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .metric-card strong {
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 28px;
+            }
+
+            .layout {
+                padding: 10px 28px 32px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="shell">
+        <header>
+            <div class="brand">
+                <div class="brand-logo">🏙️</div>
+                <div>
+                    <h1>House Price Studio</h1>
+                    <span>Predictive insights for modern real estate</span>
+                </div>
+            </div>
+            <div class="pulse" title="Model ready"></div>
+        </header>
+
+        <div class="layout">
+            <section class="panel">
+                <h2>Market Snapshot</h2>
+                <p class="desc">Feed in your property specifications and let our trained Random Forest model surface a price estimate tuned to your chosen city.</p>
+
+                <div class="metrics">
+                    <div class="metric-card">
+                        <span>Model</span>
+                        <strong>Random Forest</strong>
+                    </div>
+                    <div class="metric-card">
+                        <span>Training Rows</span>
+                        <strong>~21k</strong>
+                    </div>
+                    <div class="metric-card">
+                        <span>Refresh</span>
+                        <strong>Daily</strong>
+                    </div>
+                </div>
+
+                <div class="insight">
+                    <strong>Tip:</strong>
+                    <span>Keep city names consistent with training data (e.g., Seattle, Bellevue) for best accuracy.</span>
+                </div>
+
+                <div id="result">Enter details on the right and request a prediction</div>
+            </section>
+
+            <section class="panel">
+                <h2>Property Inputs</h2>
+                <form id="predictionForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="sqft_living">Total Living Area (sqft)</label>
+                            <input type="number" id="sqft_living" value="2500" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bedrooms">Bedrooms</label>
+                            <input type="number" id="bedrooms" value="4" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bathrooms">Bathrooms (e.g., 2.5)</label>
+                            <input type="number" id="bathrooms" value="2.5" step="0.25" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="city">City (e.g., Seattle)</label>
+                            <input type="text" id="city" value="Seattle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="yr_built">Year Built</label>
+                            <input type="number" id="yr_built" value="1985" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="floors">Floors</label>
+                            <input type="number" id="floors" value="2.0" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="view">Scenic View Score (0-4)</label>
+                            <input type="number" id="view" value="3" min="0" max="4" step="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="condition">Condition (1-5)</label>
+                            <input type="number" id="condition" value="4" min="1" max="5" step="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sqft_above">Sqft Above Ground</label>
+                            <input type="number" id="sqft_above" value="1800" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sqft_basement">Sqft Basement</label>
+                            <input type="number" id="sqft_basement" value="700" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="waterfront">Waterfront (0/1)</label>
+                            <input type="number" id="waterfront" value="0" min="0" max="1" step="1" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="predictButton">
+                        <span>Generate Prediction</span>
+                        <div class="spinner"></div>
+                    </button>
+                </form>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        const apiUrl = 'https://house-price-detection-model.onrender.com/predict';
+
+        const predictionForm = document.getElementById('predictionForm');
+        const predictButton = document.getElementById('predictButton');
+        const resultDiv = document.getElementById('result');
+
+        predictionForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!apiUrl) {
+                displayResult("ERROR: Please set the API URL in the JavaScript code.", true);
+                return;
+            }
+
+            predictButton.classList.add('loading');
+            predictButton.querySelector('span').textContent = 'Predicting...';
+            resultDiv.classList.remove('show', 'error');
+            resultDiv.textContent = 'Crunching numbers...';
+
+            const data = {
+                sqft_living: parseFloat(document.getElementById('sqft_living').value),
+                bedrooms: parseFloat(document.getElementById('bedrooms').value),
+                bathrooms: parseFloat(document.getElementById('bathrooms').value),
+                city: document.getElementById('city').value.trim(),
+                yr_built: parseInt(document.getElementById('yr_built').value),
+                floors: parseFloat(document.getElementById('floors').value),
+                waterfront: parseInt(document.getElementById('waterfront').value),
+                view: parseInt(document.getElementById('view').value),
+                condition: parseInt(document.getElementById('condition').value),
+                sqft_above: parseFloat(document.getElementById('sqft_above').value),
+                sqft_basement: parseFloat(document.getElementById('sqft_basement').value),
+            };
+
+            fetch(apiUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data),
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.predicted_price) {
+                        displayResult(`Predicted Price: <strong>${data.predicted_price}</strong>`);
+                    } else {
+                        displayResult(`Error: ${data.error || 'Unknown API error.'}`, true);
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    displayResult('Connection Error. Is the Python server running?', true);
+                })
+                .finally(() => {
+                    predictButton.classList.remove('loading');
+                    predictButton.querySelector('span').textContent = 'Generate Prediction';
+                });
+        });
+
+        function displayResult(message, isError = false) {
+            resultDiv.innerHTML = message;
+            resultDiv.classList.toggle('error', isError);
+            resultDiv.classList.add('show');
+        }
+
+        displayResult("Enter details on the right and request a prediction");
+    </script>
+
+</body>
+</html>
